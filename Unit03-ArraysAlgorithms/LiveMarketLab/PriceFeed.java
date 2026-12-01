@@ -70,7 +70,9 @@ public class PriceFeed {
         return data;
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception{
         PriceFeed feed = new PriceFeed("BTC");
+        double price = feed.fetchPrice();
+        System.out.println(price);
     }
 }

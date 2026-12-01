@@ -18,7 +18,20 @@ public class MarketMonitor {
         priceSum=0.0;
     }
 
-    public void processTick(){
+    public void processTick(double price){
+        if (totalTicks == 0) {
+            tickChange = 0;
+
+            highestPrice = price;
+            lowestPrice = price;
+        } else {
+            tickChange = price-currentPrice;
+
+            highestPrice = Math.max(highestPrice, price);
+            lowestPrice = Math.min(lowestPrice, price);
+        }
+        currentPrice=price;
+        totalTicks++;
 
     }
 
