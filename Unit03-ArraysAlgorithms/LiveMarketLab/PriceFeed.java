@@ -71,6 +71,6 @@ public class PriceFeed {
     }
 
     public static void main(String[] args) {
-        PriceFeed feed = new PriceFeed("BTC")
+        PriceFeed feed = new PriceFeed("BTC");
     }
 }
