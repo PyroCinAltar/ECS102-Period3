@@ -7,7 +7,7 @@ public class MarketMonitor {
     private double highestPrice;
     private double lowestPrice;
     private int totalTicks;
-    private double priceSum;
+    private double priceSum; // add amounts of price
 
     public MarketMonitor(){
         currentPrice = 0.0;
@@ -24,6 +24,7 @@ public class MarketMonitor {
 
             highestPrice = price;
             lowestPrice = price;
+            
         } else {
             tickChange = price-currentPrice;
 
@@ -31,6 +32,7 @@ public class MarketMonitor {
             lowestPrice = Math.min(lowestPrice, price);
         }
         currentPrice=price;
+        priceSum+=price;
         totalTicks++;
 
     }
