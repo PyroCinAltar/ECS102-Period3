@@ -11,6 +11,13 @@ public class SocialMedia {
     public int postsWithLength(int minLength){
         int count = 0;
 
+        // for (int i = 0; i<posts.size(); i++){
+        //     String post = posts.get(i);
+        //     if (post.length() >= minLength) {
+        //         count++;
+        //     }
+        // }
+
         for (String post : posts){
             if (post.length() >= minLength) {
                 count++;
@@ -21,7 +28,9 @@ public class SocialMedia {
 
     public ArrayList<String> postsWithHashtag(String hashtag){
         ArrayList<String> matching = new ArrayList<>();
+
         for (String post : posts) {
+            // can use post.indexOf(hashtag)!=-1
             if (post.contains(hashtag)){
                 matching.add(post);
             }
@@ -37,6 +46,8 @@ public class SocialMedia {
         // Test postsWithLength 50  then 70 
         System.out.println(sample1.postsWithLength(50));
         System.out.println(sample1.postsWithLength(70));
+        System.out.println(sample1.postsWithLength(25));
+        // System.out.println(sample1.postsWithLength(15));
         // Test postsWithHashtag Java
         System.out.println(sample1.postsWithHashtag("Java"));
 
