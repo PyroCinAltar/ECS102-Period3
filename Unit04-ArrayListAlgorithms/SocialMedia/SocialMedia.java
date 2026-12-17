@@ -30,8 +30,8 @@ public class SocialMedia {
         ArrayList<String> matching = new ArrayList<>();
 
         for (String post : posts) {
-            // can use post.indexOf(hashtag)!=-1
-            if (post.contains(hashtag)){
+            // if (post.contains(hashtag)){
+            if (post.indexOf(hashtag)!=-1){ // this is faster than .contains(). NOTE: indexOf() can take substring input, and a second parameter on override for starting index.
                 matching.add(post);
             }
         }
@@ -49,15 +49,15 @@ public class SocialMedia {
         System.out.println(sample1.postsWithLength(25));
         // System.out.println(sample1.postsWithLength(15));
         // Test postsWithHashtag Java
-        System.out.println(sample1.postsWithHashtag("Java"));
+        System.out.println(sample1.postsWithHashtag("#Java"));
 
 
         System.out.println("=== TESTING SAMPLE2.TXT ===");
         // Test postsWithLength 80 
         System.out.println(sample2.postsWithLength(80));
         // Test postsWithHashtag Marvel
-        System.out.println(sample2.postsWithHashtag("Marvel"));
+        System.out.println(sample2.postsWithHashtag("#Marvel"));
         // Test postsWithHashtag EndgameHype
-        System.out.println(sample2.postsWithHashtag("EndgameHype"));
+        System.out.println(sample2.postsWithHashtag("#EndgameHype"));
     }
 }
